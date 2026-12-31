@@ -156,7 +156,7 @@ public class GearShiftUIInputSystem : MonoBehaviour,
 }
 
 
-        movementDeadZone = Mathf.Max(0f, movementDeadZone);
-    }
+    //     movementDeadZone = Mathf.Max(0f, movementDeadZone);
+    // }
 
-    private void Update()
+    // private void Update()

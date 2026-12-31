@@ -24,6 +24,8 @@ public class GearShiftDecelerationSystem : MonoBehaviour,
 
     // Allows other systems to access the current gear.
     public int CurrentGear => currentGear;
+
+    public int MaxGear => maxGear;
     public UnityEvent<int> OnGearChanged => onGearChanged;
 
     private void Awake()
