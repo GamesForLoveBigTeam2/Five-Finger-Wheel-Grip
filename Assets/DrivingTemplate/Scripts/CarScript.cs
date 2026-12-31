@@ -55,6 +55,11 @@ public class CarScript : MonoBehaviour
 
     private AudioSource drivesound;
 
+
+    [Header("Speedometer")]
+    [SerializeField] private SpeedDataProvider speedDataProvider;
+    [SerializeField] private float maxDisplayMph = 100f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -147,8 +152,18 @@ public class CarScript : MonoBehaviour
             speed = 0;
         }
 
+        if (speedDataProvider != null)
+        {
+            float speedMph = (speed / maxspeed) * maxDisplayMph;
+
+            speedDataProvider.SetSpeedMps(
+                speedMph / SpeedDataProvider.MpsToMph
+            );
+        }
+
         lturn = false;
         rturn = false;
+
         if ((UnityEngine.InputSystem.Keyboard.current?[UnityEngine.InputSystem.Key.LeftArrow].isPressed == true) || (UnityEngine.InputSystem.Keyboard.current?[UnityEngine.InputSystem.Key.A].isPressed == true))
         {
             lturn = true;
