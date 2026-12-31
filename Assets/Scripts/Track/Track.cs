@@ -88,7 +88,7 @@ public sealed class Track : MonoBehaviour
         screen = child.AddComponent<SpriteRenderer>();
         screen.sortingOrder = -100;
         surface = new Texture2D(width, RoadRows, TextureFormat.RGBA32, false)
-            { hideFlags = hidden, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        { hideFlags = hidden, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
         // Align the cropped texture with the bottom of the view.
         var pivot = new Vector2(.5f, ViewHeight * .5f / RoadRows);
         var rect = new Rect(0, 0, width, RoadRows);
@@ -218,8 +218,11 @@ internal sealed class Circuit
             int duration = count == 1 && i % 2 == 1 ? minSeconds : seconds[step];
             sections[i] = new Section
             {
-                start = pose, distance = length, straight = duration * pace,
-                sin = Math.Sin(pose.angle), cos = Math.Cos(pose.angle),
+                start = pose,
+                distance = length,
+                straight = duration * pace,
+                sin = Math.Sin(pose.angle),
+                cos = Math.Cos(pose.angle),
                 curvature = (step % 2 == 0 ? sign : -sign) / radius
             };
             double size = sections[i].straight + Math.PI / 2 * radius;
@@ -237,5 +240,15 @@ internal sealed class Circuit
         while (sectionIndex + 1 < sections.Length && distance >= sections[sectionIndex + 1].distance) sectionIndex++;
         ref Section section = ref sections[sectionIndex];
         return section.Sample(distance - section.distance);
+    }
+
+    public void ResetTrack()
+    {
+        // progress = 0;
+        // lapPosition = 0;
+        // CompletedLaps = 0;
+        // paused = true;
+
+        // lastFrame = default;
     }
 }

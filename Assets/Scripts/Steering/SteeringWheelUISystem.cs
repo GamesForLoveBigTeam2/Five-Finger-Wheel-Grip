@@ -54,7 +54,7 @@ public class SteeringWheelUISystem : MonoBehaviour,
             return;
 
         // Only a successful wheel press activates STS-02.
-        if (!inputSystem.TryBeginSteering())
+        if (!inputSystem.TryBeginSteering()) // TODO: Implement this method in SteeringInputSystem.cs
             return;
 
         activePointerId = eventData.pointerId;
@@ -87,7 +87,7 @@ public class SteeringWheelUISystem : MonoBehaviour,
     private void StopInteraction()
     {
         if (isInteracting && inputSystem != null)
-            inputSystem.EndSteering();
+            inputSystem.EndSteering(); // TODO: Implement this method in SteeringInputSystem.cs
 
         isInteracting = false;
 

@@ -70,4 +70,15 @@ public class SteeringInputSystem : MonoBehaviour
             ResetSteering();
         }
     }
+
+    public bool TryBeginSteering()
+    {
+        return true;
+        //TODO
+    }
+
+    public void EndSteering()
+    {
+        //TODO
+    }
 }
