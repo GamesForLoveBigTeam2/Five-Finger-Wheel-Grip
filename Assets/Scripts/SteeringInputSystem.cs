@@ -20,6 +20,29 @@ public class SteeringInputSystem : MonoBehaviour
     public float HorizontalMouseDelta => horizontalMouseDelta;
     public float SteeringInput => steeringInput;
 
+    public bool TryBeginSteering()
+    {
+        Mouse mouse = Mouse.current;
+
+        if (!isActiveAndEnabled || isSteering ||
+            mouse == null || !Application.isFocused ||
+            !mouse.leftButton.isPressed)
+        {
+            return false;
+        }
+
+        isSteering = true;
+        horizontalMouseDelta = 0f;
+        steeringInput = 0f;
+
+        return true;
+    }
+
+    public void EndSteering()
+    {
+        ResetSteering();
+    }
+
     private void OnEnable()
     {
         ResetSteering();
@@ -30,15 +53,11 @@ public class SteeringInputSystem : MonoBehaviour
         Mouse mouse = Mouse.current;
 
         // Exit steering mode when mouse is released or unavailable.
-        if (mouse == null || !Application.isFocused ||
-            !mouse.leftButton.isPressed)
+        if (!isSteering || mouse == null || !Application.isFocused || !mouse.leftButton.isPressed)
         {
             ResetSteering();
             return;
         }
-
-        // Activate steering mode while holding the left mouse button.
-        isSteering = true;
 
         // Detect horizontal mouse movement.
         horizontalMouseDelta = mouse.delta.ReadValue().x;
